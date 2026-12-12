@@ -1,0 +1,22 @@
+# Dependencies and build output are produced inside the image.
+node_modules
+.next
+out
+coverage
+
+# Secrets and local files never enter the build context.
+.env*
+*.pem
+*.log
+.git
+.gitignore
+.DS_Store
+
+# Not needed to build the app.
+Dockerfile
+.dockerignore
+compose.yaml
+README.md
+AGENTS.md
+**/*.test.ts
+vitest.config.mts

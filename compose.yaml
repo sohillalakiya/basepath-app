@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: todo-app:latest
+    ports:
+      - "5656:5656"
+    # BASE_PATH comes from .env at start-up. After editing it, run
+    # `docker compose up -d`: the container is recreated, not rebuilt.
+    env_file:
+      - path: .env
+        required: false
+    # Forward SIGTERM to Node so shutdowns are clean.
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # The image defines a HEALTHCHECK on <BASE_PATH>/api/health.
